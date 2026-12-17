@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+docs
+tests
+vitest.config.ts
+*.docx
+tsconfig.tsbuildinfo
+.env
+.env.*

@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lovekarlo-noir: #090607;
+  --lovekarlo-surface: #110B0D;
+  --lovekarlo-surface-elevated: #1A1114;
+  --lovekarlo-wine-deep: #14070B;
+  --lovekarlo-wine: #2A0912;
+  --lovekarlo-ivory: #F6EFE6;
+  --lovekarlo-muted: #B8A9A1;
+  --lovekarlo-gold: #C89342;
+  --lovekarlo-oxblood: #8B1E3B;
+  --lovekarlo-wax: #7F1D1D;
+  --lovekarlo-border: rgba(200, 147, 66, 0.22);
+  --lovekarlo-border-subtle: rgba(246, 239, 230, 0.11);
+}
+
+html,
+body {
+  background-color: #090607;
+  color: #F6EFE6;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #D9A754;
+  outline-offset: 2px;
+}
+
+button.boxless-nav:focus,
+button.boxless-nav:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-seal-crack,
+  .animate-flap-open,
+  .animate-letter-rise,
+  .animate-pin-shake {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.wine-aura {
+  background-color: #000000;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.linen-weave {
+  background-image:
+    linear-gradient(0deg, rgba(160, 114, 52, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 114, 52, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 3.35rem;
+  line-height: 0.86;
+  padding-right: 0.55rem;
+  padding-top: 0.25rem;
+  font-weight: 600;
+  color: #C89342;
+}
+
+/* 3D Card Flip utilities for Coffee Questions */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes seal-crack {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.14) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.72) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flap-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes letter-rise {
+  0% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-seal-crack {
+  animation: seal-crack 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-flap-open {
+  transform-origin: top center;
+  animation: flap-open 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-letter-rise {
+  animation: letter-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pin-shake {
+  animation: pin-shake 0.42s ease-in-out;
+}
+
+.paper-grain-aged {
+  background-color: #380A17;
+  background-image:
+    radial-gradient(ellipse at center, rgba(200, 147, 66, 0.08) 0%, rgba(16, 4, 8, 0.35) 100%),
+    repeating-linear-gradient(0deg, rgba(246, 239, 230, 0.025) 0px, transparent 1px, transparent 14px),
+    repeating-linear-gradient(90deg, rgba(200, 147, 66, 0.025) 0px, transparent 1px, transparent 14px);
+}
+
+@keyframes lantern-float {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-4px);
+  }
+}
+
+@keyframes lantern-wave {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+}
